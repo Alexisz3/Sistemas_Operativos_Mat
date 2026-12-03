@@ -47,7 +47,7 @@ La IP de la VM se obtiene con `hostname -I`.
 
 ![Captura 1](../Imagenes/cap1_whoami_hostname.png)
 
-El usuario es `root`, el nombre del equipo es `vm` y la IP es `192.0.2.2`.
+El usuario es `pablomora` (Pablo Mora), el nombre del equipo es `vm` y la IP es `192.0.2.2`.
 
 ### Captura 2: `lsb_release -a`
 
@@ -59,7 +59,7 @@ El sistema es **Ubuntu 24.04.5 LTS (Noble)**.
 
 ![Captura 3](../Imagenes/cap3_free_df.png)
 
-Hay **15 GiB de RAM**, de los cuales se usan unos 500 MiB. El disco principal tiene **252 GB**, con **8,8 GB usados (13 %)**.
+Hay **15 GiB de RAM**, de los cuales se usan menos de 500 MiB. El disco principal tiene **252 GB**, con **8,8 GB usados (13 %)**.
 
 ## 5. Conclusión
 
