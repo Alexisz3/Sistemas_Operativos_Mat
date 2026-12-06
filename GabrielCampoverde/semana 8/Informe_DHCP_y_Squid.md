@@ -1,8 +1,5 @@
 # Servidor DHCP y proxy Squid
 
-**Asignatura:** Administración de redes  
-**Grupo 4:** Pedro Pozo, Gabriel Campoverde y Telmo Tinitana
-
 ## Introducción
 
 La presentación del Grupo 4 describe dos servicios de red en Ubuntu Server. DHCP automatiza la configuración de los equipos y Squid actúa como intermediario para aplicar reglas de navegación. El ejemplo utiliza una red de laboratorio aislada, `192.168.1.0/24`.
