@@ -2,7 +2,7 @@
 
 Práctica en parejas: administrar el servidor del compañero por SSH
 
-Estudiante: Luis
+Estudiante: Luis 
 Compañero: Alexander Ruilova
 Materia: Sistemas Operativos
 Fecha: 7 de diciembre de 2026
