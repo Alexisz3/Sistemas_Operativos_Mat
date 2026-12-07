@@ -411,7 +411,7 @@ Los resultados estructurados de los retos también están en [resultados_retos.j
 | Ronda 2: ping, identificación y pruebas desde el cliente de Andrés | Pendiente de incorporar sus capturas |
 | Cuatro retos y restauración | Completados mediante pruebas técnicas locales, con capturas |
 | Informe individual Markdown con imágenes relativas | Preparado; requiere completar evidencias pendientes |
-| Pull Request al repositorio del profesor | Pendiente; aún no se ha publicado esta práctica |
+| Pull Request al repositorio del profesor | [Pull Request #17](https://github.com/JAPEREZ1/Sistemas_Operativos_Mat/pull/17) abierto; pendiente de revisión y aceptación del profesor |
 
 ## 10. Aprendizajes
 
