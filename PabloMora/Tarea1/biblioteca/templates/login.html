@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<div class="tarjeta estrecha">
+  <h1>Administrador</h1>
+  <form method="post" class="formulario">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Usuario <input name="usuario" required autocomplete="username"></label>
+    <label>Contraseña <input name="clave" type="password" required autocomplete="current-password"></label>
+    <button class="btn">Entrar</button>
+  </form>
+</div>
+{% endblock %}

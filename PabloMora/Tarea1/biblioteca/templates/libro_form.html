@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>{{ titulo_pagina }}</h1>
+  <form method="post" class="formulario">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Título
+      <input name="titulo" required maxlength="200" value="{{ libro.titulo or '' }}">
+    </label>
+    <label>Autor
+      <select name="autor_id" required>
+        <option value="">— Elige un autor —</option>
+        {% for a in autores %}
+          <option value="{{ a.id }}" {% if libro.autor_id|string == a.id|string %}selected{% endif %}>{{ a.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Año de publicación
+      <input name="anio" type="number" min="-3000" max="2100" value="{{ libro.anio if libro.anio is not none else '' }}">
+    </label>
+    <label>Género
+      <input name="genero" maxlength="80" value="{{ libro.genero or '' }}" placeholder="Novela, cuento, poesía…">
+    </label>
+    <label class="casilla">
+      <input type="checkbox" name="disponible" {% if libro.disponible %}checked{% endif %}> Disponible para préstamo
+    </label>
+    <div class="botones">
+      <a class="btn btn-claro" href="{{ url_for('index') }}">Cancelar</a>
+      <button class="btn">Guardar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

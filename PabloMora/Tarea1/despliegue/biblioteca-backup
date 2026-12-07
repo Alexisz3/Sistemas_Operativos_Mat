@@ -1,0 +1,7 @@
+#!/bin/bash
+# Copiar a /usr/local/bin/biblioteca-backup y dar permiso: sudo chmod +x
+set -e
+DB=/var/lib/biblioteca/data.db
+DEST=/var/backups/biblioteca
+sqlite3 "$DB" ".backup '$DEST/data-$(date +%F_%H%M).db'"
+find "$DEST" -name 'data-*.db' -mtime +7 -delete
