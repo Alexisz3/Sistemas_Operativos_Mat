@@ -1,0 +1,7 @@
+Boot ID antes: c084299a-1d84-48db-b825-da69e4bc3c77
+Verificación SSH después de reiniciar:
+Boot ID: a3f8342e-cf9c-4966-985d-d17f63413fd0
+active
+active
+{"ok":true}
+          <h2>El principito</h2>
