@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca en Ubuntu Server · Guía de despliegue</title>
+<style>
+:root{--paper:#f7f3e8;--ink:#20372e;--green:#204f40;--rule:#c7cbb8;--gold:#f2ca76}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",Arial,sans-serif}main,nav,footer{max-width:960px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--rule)}nav{display:flex;align-items:center;gap:1.5rem;padding-block:12px}nav strong{margin-right:auto}a{color:var(--green);text-underline-offset:.2em}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.5rem,6vw,4.75rem);letter-spacing:-.045em;margin:.25em 0}h2{font-size:clamp(1.75rem,4vw,2.5rem);margin:0 0 .55em}h3{font-size:1.35rem;margin:0 0 .4em}.intro{padding:42px 0 24px}.intro p{max-width:65ch;margin:.6rem 0}.route{background:var(--green);color:#fff;padding:22px 26px;border-radius:10px;margin:0 0 32px}.route strong{color:var(--gold)}.route ol{display:flex;gap:10px 16px;flex-wrap:wrap;list-style:none;padding:0;margin:.5em 0 0}.route li:not(:last-child)::after{content:" →";color:var(--gold);margin-left:6px}.steps{counter-reset:paso;list-style:none;padding:0}.steps li{position:relative;border-top:1px solid var(--rule);padding:1.1em 0 1.1em 3em;counter-increment:paso}.steps li::before{content:counter(paso,decimal-leading-zero);position:absolute;left:0;top:1em;color:#556a50;font:bold 1.15rem/1.5 Georgia,serif}p{margin:.35em 0 .6em}code{font:.91em/1.5 Consolas,monospace;overflow-wrap:anywhere;background:#e9e9df;padding:.1em .3em;border-radius:3px}details{margin:.6rem 0 0}summary{cursor:pointer;color:var(--green);font-weight:600}#juegos{margin:2rem 0}.game{padding:22px;background:#fffdf7;border:1px solid var(--rule);border-radius:10px;margin:14px 0}.options{display:flex;gap:8px;flex-wrap:wrap;margin:.8em 0}button{border:1px solid #768b7b;background:#fff;color:var(--green);font:inherit;border-radius:5px;padding:.35em .8em;cursor:pointer}button:hover:enabled{background:#e2ecdf}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #95621c;outline-offset:3px}.reset{border:none;text-decoration:underline;background:transparent;padding:.2em 0}.status{font-weight:600}footer{padding-block:24px;border-top:1px solid var(--rule);font-size:.9em}@media(max-width:500px){main,nav,footer{padding-inline:16px}nav{gap:.85rem}.intro{padding-top:24px}.game,.route{padding:16px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Secciones"><strong>Biblioteca</strong><a href="#pasos">Despliegue</a><a href="#juegos">Juegos</a></nav></header>
+<main>
+<section class="intro"><h1>Biblioteca en<br>Ubuntu Server</h1>
+<p><strong>Desplegar</strong> significa dejar un programa funcionando en un servidor para poder usarlo desde otro equipo. En esta práctica abrimos Biblioteca desde Windows, guardamos un libro y comprobamos que seguía allí después de reiniciar Ubuntu.</p></section>
+<aside class="route"><strong>¿Qué pasa cuando buscas un libro?</strong>
+<ol aria-label="Recorrido de una consulta"><li>Navegador</li><li>nginx</li><li>Gunicorn</li><li>Flask</li><li>SQLite</li></ol></aside>
+<section id="pasos"><h2>Cómo lo desplegamos</h2>
+<ol class="steps">
+<li><h3>Preparamos la máquina</h3><p>Ubuntu Server funciona dentro de una <strong>máquina virtual</strong> (VM). Antes de cambiarla, guardamos una <strong>instantánea</strong> en VirtualBox para poder volver al punto inicial.</p><p>El <strong>adaptador puente</strong> le da a la VM una dirección IP en la red. Desde Windows usamos <strong>SSH</strong> para abrir una terminal en Ubuntu.</p><details><summary>¿Qué IP uso?</summary><p>En Ubuntu, <code>ip -br -4 addr</code> muestra las direcciones. En nuestra VM el puente es <code>enp0s8</code>. Abre en el navegador <code>http://</code> seguido de la IP de ese adaptador. Puede cambiar al cambiar de red.</p></details></li>
+<li><h3>Copiamos el programa y preparamos los datos</h3><p>Pasamos <code>biblioteca.zip</code> a Ubuntu con <strong>scp</strong> (copia por SSH). Descomprimimos el código en <code>/opt/biblioteca</code>. En un <strong>entorno virtual de Python</strong> instalamos las librerías de <code>requirements.txt</code>.</p><p><strong>Flask</strong> genera las páginas. <strong>SQLite</strong> guarda los libros y sus categorías en <code>/var/lib/biblioteca/data.db</code>. Solo el administrador de la web puede añadir, editar o eliminar libros.</p></li>
+<li><h3>Arrancamos Biblioteca como servicio</h3><p><strong>Gunicorn</strong> ejecuta la aplicación Flask. <strong>systemd</strong> inicia Gunicorn cuando arranca Ubuntu y vuelve a iniciarlo si falla. Activamos el servicio con <code>sudo systemctl enable --now biblioteca</code>.</p><details><summary>¿Quién tiene permiso?</summary><p>La cuenta Linux <code>biblioteca</code> ejecuta el servicio. El permiso <code>700</code> reserva la carpeta de datos a esa cuenta. El nombre y la contraseña del administrador web se leen desde <code>/etc/biblioteca.env</code>.</p></details></li>
+<li><h3>Abrimos la entrada desde el navegador</h3><p>Un <strong>puerto</strong> indica a qué servicio va una conexión. <strong>nginx</strong> recibe las visitas en el puerto <strong>80</strong> y pasa la petición a Gunicorn en <code>127.0.0.1:8000</code>, dentro de Ubuntu. Ese reenvío se llama <strong>proxy inverso</strong>.</p><p><strong>UFW</strong> es el firewall. Primero permitimos el puerto <strong>22</strong> para conservar SSH, después el <strong>80</strong> para la web y entonces activamos el firewall.</p></li>
+<li><h3>Guardamos una copia y probamos el reinicio</h3><p>El script de <strong>respaldo</strong> copia SQLite a <code>/var/backups/biblioteca</code> y comprueba que la copia se puede leer. <strong>cron</strong> programa esa tarea todos los días a las <strong>02:30 UTC</strong>.</p><p>Guardamos <em>Sistemas operativos modernos</em> y reiniciamos Ubuntu. Al volver, <code>/api/health</code> respondió <code>{"ok":true}</code>. Abrimos el catálogo desde Windows y encontramos el mismo libro. Así comprobamos la <strong>persistencia</strong> de los datos.</p></li>
+</ol></section>
+<section id="juegos"><h2>Ponlo a prueba</h2>
+<noscript>Activa JavaScript para jugar. Puedes leer toda la guía sin activarlo.</noscript>
+<section class="game" aria-labelledby="ruta"><h3 id="ruta">Arma la ruta de un libro</h3><p>Ya estás en el navegador. Elige en orden las cuatro piezas que intervienen hasta leer el libro.</p><p id="camino">Navegador</p><div id="piezas" class="options"></div><p id="pista" class="status" aria-live="polite"></p><button class="reset" id="reiniciar-ruta">Reiniciar ruta</button></section>
+<section class="game" aria-labelledby="diagnostico"><h3 id="diagnostico">Encuentra la causa</h3><p>Lee cada caso del despliegue y decide qué revisar. Si fallas, usa la pista y vuelve a probar.</p><div id="caso" aria-live="polite"></div><div class="options" id="opciones"></div><p id="respuesta" class="status" aria-live="polite"></p><button id="siguiente" hidden>Siguiente caso</button> <button class="reset" id="reiniciar-casos">Reiniciar casos</button></section>
+</section></main><footer>Kevin Alexis Patiño Muñoz · Sistemas Operativos</footer>
+<script>
+const el = id => document.getElementById(id);
+const ruta = ['nginx','Gunicorn','Flask','SQLite'];
+const claves = {
+  nginx:'Recibe la visita en el puerto 80.',
+  Gunicorn:'Ejecuta la aplicación Python.',
+  Flask:'Decide qué datos necesita la página.',
+  SQLite:'Lee el libro guardado en la base de datos.'
+};
+function boton(texto, accion) {
+  const b = document.createElement('button');
+  b.textContent = texto;
+  b.addEventListener('click', () => accion(b));
+  return b;
+}
+function empezarRuta() {
+  let paso = 0;
+  el('camino').textContent = 'Navegador';
+  el('pista').textContent = '¿Quién recibe primero la visita?';
+  el('piezas').replaceChildren();
+  for (const pieza of ['SQLite','Flask','nginx','Gunicorn']) {
+    el('piezas').append(boton(pieza, b => {
+      if (pieza !== ruta[paso]) {
+        el('pista').textContent = 'Prueba otra pieza. Pista: ' + claves[ruta[paso]];
+        return;
+      }
+      b.disabled = true;
+      paso++;
+      el('camino').textContent += ' → ' + pieza;
+      el('pista').textContent = paso === ruta.length ? '¡Ruta completa! SQLite encuentra el libro y la respuesta vuelve al navegador.' : claves[pieza] + ' ¿Qué sigue?';
+    }));
+  }
+}
+const casos = [
+  {q:'nginx responde con error 502 y Biblioteca figura como inactiva. ¿Qué revisas?', opciones:['La copia de SQLite','El servicio biblioteca','El adaptador puente'], correcta:1, pista:'La visita llegó a nginx. Falta el proceso que atiende detrás.', motivo:'systemctl status biblioteca muestra si Gunicorn está funcionando.'},
+  {q:'Puedes entrar por SSH, pero la web dejó de abrir justo al quitar una regla de UFW. ¿Qué puerto falta?', opciones:['80 para HTTP','22 para SSH','8000 para Gunicorn'], correcta:0, pista:'Piensa en la entrada del navegador desde Windows.', motivo:'nginx recibe las visitas por el puerto 80. Gunicorn usa el 8000 dentro de Ubuntu.'},
+  {q:'Después de reiniciar, ¿qué comprueba que los datos se conservaron?', opciones:['Ver que Ubuntu arrancó','Abrir una terminal SSH','Encontrar el libro guardado antes'], correcta:2, pista:'Un servicio puede estar activo y tener un catálogo vacío.', motivo:'Leer el mismo libro antes y después demuestra la persistencia.'}
+];
+let indice = 0;
+function mostrarCaso() {
+  const caso = casos[indice];
+  el('caso').textContent = 'Caso ' + (indice+1) + ' de ' + casos.length + '. ' + caso.q;
+  el('opciones').replaceChildren();
+  el('respuesta').textContent = '';
+  el('siguiente').hidden = true;
+  caso.opciones.forEach((opcion,i) => el('opciones').append(boton(opcion, () => {
+    if (i !== caso.correcta) {
+      el('respuesta').textContent = 'Inténtalo otra vez. ' + caso.pista;
+      return;
+    }
+    for (const b of el('opciones').children) b.disabled = true;
+    const ultimo = indice === casos.length-1;
+    el('respuesta').textContent = 'Correcto. ' + caso.motivo + (ultimo ? ' ¡Resolviste los tres casos!' : '');
+    el('siguiente').hidden = ultimo;
+  })));
+}
+el('reiniciar-ruta').onclick = empezarRuta;
+el('siguiente').onclick = () => { indice++; mostrarCaso(); el('opciones').firstElementChild.focus(); };
+el('reiniciar-casos').onclick = () => { indice = 0; mostrarCaso(); };
+empezarRuta();
+mostrarCaso();
+</script></body></html>
