@@ -18,7 +18,7 @@ Comprobar el acceso remoto por SSH, la asignación de permisos mediante un grupo
 
 En `jarvissegt`, con la cuenta `practica`, se ejecutó un ping a `192.168.1.9`. Se recibieron 19 de 19 paquetes, con 0 % de pérdida. Esa dirección ya aparecía en la salida de `hostname -I` del mismo servidor. La prueba confirma una respuesta local. La conexión entre Windows y Ubuntu se comprueba en la captura siguiente.
 
-![Ping ejecutado en el servidor](capturas/01-ping-local.webp)
+![Ping ejecutado en el servidor](imagenes/01-ping-local.web)
 
 *Figura 1. Respuesta de la IP local del servidor a un ping ejecutado desde Ubuntu.*
 
