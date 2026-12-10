@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>{{ titulo_pagina }}</h1>
+  <form method="post" class="formulario">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Nombre
+      <input name="nombre" required maxlength="120" value="{{ autor.nombre or '' }}">
+    </label>
+    <label>País
+      <input name="pais" maxlength="80" value="{{ autor.pais or '' }}">
+    </label>
+    <div class="botones">
+      <a class="btn btn-claro" href="{{ url_for('autores') }}">Cancelar</a>
+      <button class="btn">Guardar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}{{ libro.titulo }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>{{ libro.titulo }}</h1>
+  <dl class="detalle">
+    <dt>Autor</dt><dd>{{ libro.autor }}</dd>
+    <dt>Año</dt><dd>{{ libro.anio or '—' }}</dd>
+    <dt>Género</dt><dd>{{ libro.genero or '—' }}</dd>
+    <dt>Estado</dt><dd>{% if libro.disponible %}<span class="etiqueta ok">Disponible</span>{% else %}<span class="etiqueta no">Prestado</span>{% endif %}</dd>
+  </dl>
+  <div class="botones">
+    <a class="btn btn-claro" href="{{ url_for('index') }}">← Volver</a>
+    {% if es_admin %}
+      <a class="btn" href="{{ url_for('libro_editar', libro_id=libro.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('libro_eliminar', libro_id=libro.id) }}" class="en-linea" onsubmit="return confirm('¿Eliminar este libro?')">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-peligro">Eliminar</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

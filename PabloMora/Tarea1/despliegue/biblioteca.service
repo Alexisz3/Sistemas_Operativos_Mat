@@ -1,0 +1,18 @@
+[Unit]
+Description=Biblioteca - sistema web (Flask + SQLite)
+After=network.target
+
+[Service]
+User=biblioteca
+Group=biblioteca
+WorkingDirectory=/opt/biblioteca
+EnvironmentFile=/etc/biblioteca.env
+ExecStart=/opt/biblioteca/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/biblioteca
+
+[Install]
+WantedBy=multi-user.target

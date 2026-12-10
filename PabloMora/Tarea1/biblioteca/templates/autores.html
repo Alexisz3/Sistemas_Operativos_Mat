@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Autores{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <h1>Autores</h1>
+  {% if es_admin %}<a class="btn" href="{{ url_for('autor_nuevo') }}">+ Nuevo autor</a>{% endif %}
+</div>
+{% if autores %}
+<div class="tabla-envoltura">
+<table>
+  <thead><tr><th>Nombre</th><th>País</th><th>Libros</th>{% if es_admin %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for a in autores %}
+    <tr>
+      <td data-label="Nombre">{{ a.nombre }}</td>
+      <td data-label="País">{{ a.pais or '—' }}</td>
+      <td data-label="Libros">{{ a.total }}</td>
+      {% if es_admin %}
+      <td class="acciones">
+        <a class="btn btn-claro" href="{{ url_for('autor_editar', autor_id=a.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('autor_eliminar', autor_id=a.id) }}" class="en-linea" onsubmit="return confirm('¿Eliminar este autor?')">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-peligro">Eliminar</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <p class="vacio">Todavía no hay autores registrados.</p>
+{% endif %}
+{% endblock %}

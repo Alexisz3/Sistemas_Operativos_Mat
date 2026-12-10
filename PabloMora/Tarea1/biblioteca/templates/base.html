@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Biblioteca{% endblock %} · Biblioteca</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="{{ url_for('index') }}">📚 Biblioteca</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Libros</a>
+      <a href="{{ url_for('autores') }}">Autores</a>
+      {% if es_admin %}
+        <span class="usuario">👤 {{ admin_user }}</span>
+        <form method="post" action="{{ url_for('logout') }}" class="en-linea">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-claro">Salir</button>
+        </form>
+      {% else %}
+        <a class="btn btn-claro" href="{{ url_for('login') }}">Administrador</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <div class="aviso aviso-{{ categoria }}">{{ mensaje }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">Sistemas Operativos · Pablo Mora · Flask + SQLite</footer>
+</body>
+</html>
