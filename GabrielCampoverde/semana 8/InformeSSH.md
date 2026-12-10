@@ -24,11 +24,11 @@ En `jarvissegt`, con la cuenta `practica`, se ejecutó un ping a `192.168.1.9`. 
 
 Desde PowerShell se ejecutó `ssh invitado2@192.168.1.9`. Tras la autenticación, apareció el mensaje de bienvenida de Ubuntu. También se documentó una conexión auxiliar por SSH con la cuenta `jarvisseg`, seguida de un cambio a la cuenta `practica` mediante `su - practica`. Las dos conexiones apuntan a direcciones del mismo servidor.
 
-![Inicio de sesión SSH desde PowerShell](capturas/02-ssh-invitado.webp)
+![Inicio de sesión SSH desde PowerShell](/GabrielCampoverde/imagenes/02-ssh-invitado.webp)
 
 *Figura 2. Conexión desde PowerShell con la cuenta `invitado2`.*
 
-![Conexión auxiliar y cambio de usuario](capturas/03-ssh-y-cambio-de-usuario.webp)
+![Conexión auxiliar y cambio de usuario](/GabrielCampoverde/imagenes/03-ssh-y-cambio-de-usuario.webp)
 
 *Figura 3. Conexión auxiliar con `jarvisseg` y cambio a la cuenta `practica`.*
 
@@ -38,7 +38,7 @@ El invitado verificó su identidad con `whoami`, el nombre del servidor con `hos
 
 La comprobación desde la cuenta `practica` mostró `/srv/compartida` con propietario `root`, grupo `pareja2` y modo `2770` (`drwxrws---`). El modo concede acceso al propietario y al grupo, y el bit setgid permite que los elementos nuevos hereden el grupo del directorio.
 
-![Identidad del invitado y acceso al directorio compartido](capturas/04-identidad-y-grupo.webp)
+![Identidad del invitado y acceso al directorio compartido](/GabrielCampoverde/imagenes/04-identidad-y-grupo.webp)
 
 *Figura 4. Identidad, pertenencia al grupo y acceso a `/srv/compartida`.*
 
@@ -46,17 +46,17 @@ La comprobación desde la cuenta `practica` mostró `/srv/compartida` con propie
 
 La cuenta `invitado2` creó el directorio `gabrielCampoverde` dentro de `/srv/compartida`. En los primeros intentos aparecieron errores `No such file or directory`. Se usó una mayúscula inicial que no coincidía con el nombre de la carpeta y, en otros intentos, se repitió el nombre del directorio en la ruta relativa estando ya dentro de él. Además, `<` se usó en intentos de escritura. Ese operador redirige la entrada, mientras que `>` redirige la salida.
 
-![Directorio creado y diagnóstico de la ruta](capturas/05-carpeta-y-ruta.webp)
+![Directorio creado y diagnóstico de la ruta](/GabrielCampoverde/imagenes/05-carpeta-y-ruta.webp)
 
 *Figura 5. Directorio `gabrielCampoverde` y verificación de su ruta con `pwd`.*
 
 La escritura se completó usando `>` con la ruta absoluta `/srv/compartida/gabrielCampoverde/saludo.txt`. La salida de `ls -l` mostró un archivo de 54 bytes, propiedad de `invitado2` y con grupo `pareja2`. La lectura con `cat` confirmó el saludo. La cuenta `practica` también pudo leerlo desde la carpeta compartida.
 
-![Escritura y listado de saludo.txt](capturas/06-escritura-del-saludo.webp)
+![Escritura y listado de saludo.txt](/GabrielCampoverde/imagenes/06-escritura-del-saludo.webp)
 
 *Figura 6. Creación de `saludo.txt` mediante una ruta absoluta y comprobación con `ls -l`.*
 
-![Lectura del saludo desde la cuenta del anfitrión](capturas/07-verificacion-anfitrion.webp)
+![Lectura del saludo desde la cuenta del anfitrión](/GabrielCampoverde/imagenes/07-verificacion-anfitrion.webp)
 
 *Figura 7. Lectura de `saludo.txt` con la cuenta `practica`.*
 
@@ -70,7 +70,7 @@ La escritura se completó usando `>` con la ruta absoluta `/srv/compartida/gabri
 
 La misma captura confirma la lectura del saludo desde la cuenta invitada. La salida de `who` muestra solo `seat0` y `tty1`. Queda pendiente la captura de ese comando desde la consola del anfitrión con el invitado visible. Los avisos de último inicio de sesión que muestra Ubuntu son evidencia complementaria. Queda pendiente la entrada correspondiente de `auth.log` o del registro de SSH.
 
-![Lectura del saludo y comprobaciones de permisos](capturas/08-pruebas-de-permisos.webp)
+![Lectura del saludo y comprobaciones de permisos](/GabrielCampoverde/imagenes/08-pruebas-de-permisos.webp)
 
 *Figura 8. Lectura del saludo, salida de `who` y tres operaciones rechazadas para `invitado2`.*
 
@@ -83,11 +83,11 @@ La misma captura confirma la lectura del saludo desde la cuenta invitada. La sal
 | Cambiar la contraseña | `passwd invitado2` confirmó la actualización. Quedaron pendientes las pruebas de acceso con la contraseña anterior y con la nueva. |
 | Detener y reactivar SSH | Quedaron pendientes las capturas de la detención del servicio, del intento de conexión durante la interrupción y de la recuperación del acceso. |
 
-![Retos de grupo y contraseña](capturas/09-retos-y-configuracion.webp)
+![Retos de grupo y contraseña](/GabrielCampoverde/imagenes/09-retos-y-configuracion.webp)
 
 *Figura 9. Retirada y restitución del invitado en el grupo, cambios de contraseña y verificación final de la carpeta compartida.*
 
-![Denegación de acceso a la carpeta compartida](capturas/10-acceso-denegado.webp)
+![Denegación de acceso a la carpeta compartida](/GabrielCampoverde/imagenes/10-acceso-denegado.webp)
 
 *Figura 10. Una sesión de `invitado2` recibe `Permission denied` al intentar entrar en `/srv/compartida`.*
 
