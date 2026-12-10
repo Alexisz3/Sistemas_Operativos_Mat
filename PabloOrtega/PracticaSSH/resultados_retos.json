@@ -1,0 +1,52 @@
+[
+  {
+    "reto": 1,
+    "resultado": {
+      "autenticado": true,
+      "rc": 1,
+      "salida": "uid=1002(andres) gid=1003(andres) groups=1003(andres)\n",
+      "error": "bash: line 1: cd: /srv/compartida: Permission denied\n"
+    }
+  },
+  {
+    "reto": 2,
+    "resultado": {
+      "autenticado": false,
+      "tipo": "AuthenticationException",
+      "error": "Authentication timeout."
+    },
+    "verificacion_ampliada": {
+      "autenticado": false,
+      "tipo": "AuthenticationException",
+      "error": "Authentication failed."
+    }
+  },
+  {
+    "reto": 3,
+    "anterior": {
+      "autenticado": false,
+      "tipo": "AuthenticationException",
+      "error": "Authentication failed."
+    },
+    "nueva": {
+      "autenticado": true,
+      "rc": 0,
+      "salida": "uid=1002(andres) gid=1003(andres) groups=1003(andres),1002(pareja)\n",
+      "error": ""
+    }
+  },
+  {
+    "reto": 4,
+    "solo_servicio": {
+      "autenticado": true,
+      "rc": 0,
+      "salida": "uid=1002(andres) gid=1003(andres) groups=1003(andres),1002(pareja)\n",
+      "error": ""
+    },
+    "servicio_y_socket": {
+      "autenticado": false,
+      "tipo": "NoValidConnectionsError",
+      "error": "[Errno None] Unable to connect to port 22 on 192.168.21.188"
+    }
+  }
+]
