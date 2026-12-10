@@ -21,7 +21,7 @@ En `jarvissegt`, con la cuenta `practica`, se ejecutó un ping a `192.168.1.9`. 
 ![Ping ejecutado en el servidor](/GabrielCampoverde/imagenes/01-ping-local.webp)
 
 
-Se ejecutó `ssh invitado2@192.168.1.9`. Después de la autenticación, apareció el mensaje de bienvenida de Ubuntu. También se documentó una conexión auxiliar por SSH con la cuenta `jarvisseg`, seguida de un cambio hacia la cuenta `practica` mediante `su - practica`. Las dos conexiones apuntan a direcciones del mismo servidor.
+Se ejecutó `ssh invitado2@192.168.1.9`. Después de la autenticación, apareció el mensaje de bienvenida de Ubuntu. 
 
 ![Inicio de sesión SSH desde PowerShell](/GabrielCampoverde/imagenes/02-ssh-invitado.webp)
 
