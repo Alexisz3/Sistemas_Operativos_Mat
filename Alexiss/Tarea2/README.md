@@ -18,9 +18,14 @@ Desde GitHub, abre `biblioteca.html`, descarga el archivo con **Download raw fil
 | Recibir visitas | nginx, UFW, puertos | nginx recibe HTTP en el puerto 80 y reenvía las peticiones a Gunicorn. UFW permite HTTP y SSH. |
 | Proteger los datos | respaldo, cron, persistencia | Programamos una copia diaria y comprobamos que el libro seguía disponible después del reinicio. |
 
-## Juegos
+## Laboratorio de Biblioteca
 
-- **Arma la ruta de un libro.** El jugador elige las piezas que intervienen en una consulta. La página construye el recorrido, explica cada acierto y da una pista si la pieza está fuera de orden.
-- **Encuentra la causa.** Tres casos ponen a prueba el diagnóstico de un servicio detenido, una regla de firewall y la persistencia de los datos. Se puede volver a intentar cada respuesta y reiniciar ambos juegos.
+**Mesa de montaje.** Ordena fichas arrastrando el asa o usando los botones de flecha con ratón, teclado o pantalla táctil. Hay tres misiones: reconstruir una consulta, poner el servicio en marcha y demostrar que un libro sobrevivió al reinicio. «Probar secuencia» señala la primera posición que conviene revisar y explica por qué. Al acertar, puedes avanzar a la siguiente misión.
 
-La [entrega de la Tarea 1](../Tarea1/Informe.md) contiene las capturas y los resultados reales en los que se basa la explicación.
+**Guardia de sistemas.** Atiende tres incidencias basadas en la práctica: error 502, pérdida de acceso a SQLite y bloqueo del tráfico HTTP. En cada una debes diagnosticar, reparar y verificar. Cada decisión acertada añade una observación a la consola simulada. Las decisiones equivocadas explican qué evidencia falta. Las acciones se simulan dentro del navegador.
+
+Puedes cambiar de juego sin perder tu posición durante la sesión; cada juego tiene su propio reinicio. La guía y la ficha del libro se basan en el [informe con las evidencias del despliegue](../Tarea1/Informe.md).
+
+## Librerías y uso sin conexión
+
+SortableJS 1.15.6 controla el arrastre de fichas. Canvas Confetti 1.9.3 celebra las misiones resueltas y respeta la preferencia de movimiento reducido. Ambos scripts y sus licencias MIT están incluidos en el HTML. Basta descargar ese único archivo.
