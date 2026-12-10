@@ -98,7 +98,3 @@ Si el cliente no recibe los parámetros de red, se revisa primero el estado de D
 ## Conclusión
 
 DHCP y Squid resuelven necesidades complementarias. El primero reduce la configuración manual de los equipos y el segundo aplica y registra las decisiones de acceso web. La renovación de la IP y las pruebas con dominios permitidos y bloqueados permiten verificar cada servicio por separado.
-
-## Fuente
-
-*Servidor DHCP y proxy Squid*, presentación del Grupo 4, diapositivas 1 a 7.
